@@ -1,0 +1,78 @@
+INSTRUÇÕES DE USO — Scapes_nani (Fase 2)
+
+1) Estrutura de arquivos (todos na MESMA pasta):
+   Basicas.js
+   FerramentasScapes.js
+   ObjetosScapes.js
+   SalasScapes.js
+   Scapes_nani.js
+   index.js
+   package.json  (opcional, mas recomendado)
+
+2) Conteúdo do index.js (confira o nome exato):
+   import { Scapes_nani } from "./Scapes_nani.js";
+   const jogo = new Scapes_nani();
+   jogo.joga();
+
+3) Instalar dependências (na pasta do projeto):
+   npm install bycontract prompt-sync
+
+4) Executar o jogo:
+   node index.js
+   (ou) npm start   ← se existir "start": "node index.js" no package.json
+
+5) Comandos no jogo:
+   sai <Sala>           → movimenta para a sala
+   pega <ferramenta>    → coleta uma ferramenta da sala
+   usa <ferramenta> <objeto> → usa ferramenta em objeto
+   inventario           → lista itens
+   fim                  → encerra
+
+6) Solução de problemas comuns:
+   • ERR_MODULE_NOT_FOUND para algum arquivo .js
+     - Verifique o NOME exato do arquivo e a PASTA.
+     - Ajuste o import se estiver em subpasta. Ex.: import {...} from "./sub/Arquivo.js";
+     - Atenção a maiúsculas/minúsculas no nome (Node é case-sensitive).
+
+   • Cannot find package 'bycontract'
+     - Rode: npm install bycontract
+
+   • OneDrive / Acentos no caminho
+     - Se der problemas, mova o projeto para algo simples, por ex.: C:/projetos/scapes_nani
+
+7) Roteiro mínimo para validar execução (caminho para a vitória):
+
+   sai Cozinha
+   pega lanterna
+   sai Porao
+   usa lanterna bau
+   sai Cozinha
+   sai Hall_de_Entrada
+   sai Biblioteca
+   usa lanterna estante
+   pega chave_enferrujada
+   sai Hall_de_Entrada
+   sai Cozinha
+   sai Porao
+   usa chave_enferrujada bau
+   pega chave_mestra
+   sai Cozinha
+   sai Hall_de_Entrada
+   usa chave_mestra porta saída
+
+
+
+8) Caminho mais rápido para a DERROTA (fogão explode a lanterna):
+
+   sai Cozinha
+   pega lanterna
+   usa lanterna fogão
+   → Resultado: a lanterna fica sem bateria. Você não consegue iluminar o porão, tornando impossível vencer.
+
+9) mochila (inventario + descartar)
+
+inventario
+pega lanterna
+descarta lanterna
+inventario
+
